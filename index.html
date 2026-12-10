@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Dinner Planner</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #d9622b; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 20px; }
+    h2 { margin-top: 0; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    section { border: 1px solid #8884; border-radius: 10px; padding: 16px; }
+    .row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .row label { width: 90px; font-weight: 600; }
+    select, input { padding: 6px 8px; font: inherit; }
+    select { flex: 1; }
+    button { padding: 6px 12px; font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid #8886; }
+    button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .add { display: grid; gap: 8px; margin-bottom: 12px; }
+    ul { list-style: none; padding: 0; margin: 0; max-height: 360px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #8883; }
+    .notes { font-size: 0.85em; opacity: 0.7; }
+    .del { border: none; background: none; opacity: 0.5; }
+    .del:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>🍽️ Dinner Planner</h1>
+  <div class="cols">
+    <section>
+      <h2>Next week</h2>
+      <div id="plan"></div>
+      <p><button class="primary" id="shuffle">🎲 Surprise us</button></p>
+    </section>
+    <section>
+      <h2>Our dishes</h2>
+      <div class="add">
+        <input id="name" placeholder="Dish name">
+        <input id="notes" placeholder="Notes (optional)">
+        <button id="add">Add dish</button>
+      </div>
+      <ul id="dishes"></ul>
+    </section>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
